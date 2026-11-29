@@ -68,6 +68,7 @@ function clickableSlide(parent, slide) {
 }
 p.documents.forEach((doc, index) => {
   const card = add(document.querySelector("#" + (doc.section || "docs") + " .docs"), "article", "");
+  add(card, "p", doc.type).className = "card-head";
   const overview = add(card, "div", "");
   overview.className = "document-overview";
   const info = add(overview, "div", "");
@@ -79,7 +80,6 @@ p.documents.forEach((doc, index) => {
     image.alt = doc.title;
     if (doc.logoCrop) title.classList.add(doc.logoCrop);
   }
-  add(info, "p", doc.type).className = "kicker";
   add(info, "p", doc.summary);
   const actions = add(info, "div", "");
   actions.className = "document-actions";
@@ -235,7 +235,10 @@ const sectionLinks = sections.map((section, index) => {
     const number = document.createElement("span");
     number.className = "section-number";
     number.textContent = String(index + 1);
-    jump.append(number, ...heading.childNodes);
+    const label = document.createElement("span");
+    label.className = "section-label";
+    label.append(...heading.childNodes);
+    jump.append(number, label);
     heading.append(jump);
     jump.addEventListener("click", event => {
       event.preventDefault();

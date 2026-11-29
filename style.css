@@ -316,3 +316,73 @@ main section > h2{grid-column:1/-1}
 .profile-tool-list .profile-tool-name{overflow-wrap:normal;word-break:normal;min-width:0}
 .profile-tool-list li:last-child{width:auto}
 .document-title.limbus img{width:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+
+/* ===== 네오플 본문 모양 (neople.co.kr 소개·새로운 소식 화면 기준) ===== */
+:root{--np-bg:#FFFFFF;--np-band:#F5F5F5;--np-th:#FFC025;--np-card-radius:8px}
+body{background:#fff}
+main>section{border-bottom:0;padding:72px 0}
+/* 절마다 흰 바탕과 회색 띠를 번갈아 화면 끝까지 */
+main>section:nth-of-type(even){background:var(--np-band);box-shadow:0 0 0 100vmax var(--np-band);clip-path:inset(0 -100vmax)}
+/* 가운데 정렬 제목, 노란 따옴표 */
+main section>h2{display:flex;justify-content:center;text-align:center;margin:0 0 36px;font-size:32px}
+.section-jump{flex-wrap:wrap;justify-content:center}
+.section-label::before,.section-label::after{color:var(--np-yellow);font-size:1.35em;line-height:0;vertical-align:-.12em}
+.section-label::before{content:"\201C";margin-right:.12em}
+.section-label::after{content:"\201D";margin-left:.12em}
+/* 카드: 흰 바탕, 8px 모서리, 위에 노란 머리띠 */
+main article{position:relative;padding:0 24px 24px;border:1px solid #DFDFDF;border-radius:var(--np-card-radius);background:#fff;overflow:hidden}
+main section:nth-of-type(odd) article{background:#fff}
+.card-head{margin:0 -24px 20px;padding:10px 24px;background:var(--np-th);color:var(--np-ink);font-size:14px;font-weight:700;border-radius:0 0 var(--np-card-radius) 0;width:fit-content;max-width:calc(100% + 48px)}
+/* 버튼: 상단 탭과 같은 알약 모양 */
+.document-actions .document-button,.game-gallery-bar .document-button{border-radius:999px;min-height:40px;padding:6px 18px}
+.document-actions .document-button:first-child{background:var(--np-ink);border-color:var(--np-ink);color:#fff}
+.document-actions .document-button:not(:disabled):hover{background:var(--np-yellow);border-color:var(--np-yellow);color:var(--np-ink)}
+/* 프로필: 표 모양(위 2px 검정 선, 행마다 옅은 선) */
+.hero{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start}
+.hero .kicker{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--np-ink);color:#fff;font-size:14px}
+#intro:empty{display:none}
+.profile-card{border:0;border-top:2px solid var(--np-ink);border-radius:0;padding:20px 0 0;background:transparent}
+.profile-card dl{display:grid;grid-template-columns:96px minmax(0,1fr);margin:0}
+.profile-card dt,.profile-card dd{margin:0;padding:10px 4px;border-bottom:1px solid #EFEFEF}
+.profile-card dt{font-size:14px}
+.profile-photo{border-radius:var(--np-card-radius)}
+/* 아라드 나침반 소목차: 알약 탭, 장표는 글 아래 같은 크기로 가운데 */
+.doc-part-nav{justify-content:center;margin:24px 0 8px}
+.doc-part-nav a{border-radius:999px;padding:6px 16px;background:#fff}
+.doc-part-nav a:hover{background:var(--np-ink);border-color:var(--np-ink);color:#fff}
+.doc-part{display:block;padding:24px 0;border-top:1px solid #EFEFEF}
+.doc-part>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+.doc-part ul{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;margin:0;padding:0;width:100%}
+.doc-part li{padding:2px 10px;border-radius:999px;background:var(--np-band);font-size:14px}
+.doc-part-slides{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.doc-part-slides>*{flex:0 0 calc((100% - 36px)/4);min-width:0}
+/* 문서 카드: 대표 장표를 글과 위쪽 맞춤, 세 장 같은 크기 */
+.document-overview{align-items:start}
+.slide-samples{align-items:start}
+@media(max-width:767px){main>section{padding:48px 0}main section>h2{font-size:25px;margin-bottom:24px}.doc-part-slides>*{flex-basis:calc((100% - 12px)/2)}.hero .kicker{font-size:13px}}
+
+/* ===== 플레이한 게임: 게임 라이브러리를 카드 높이에 맞춤 ===== */
+.played-layout{grid-template-columns:minmax(0,3fr) minmax(0,.7fr);align-items:stretch}
+.played-library{display:flex;flex-direction:column;min-height:0}
+.played-icon-grid{flex:1;grid-template-rows:repeat(7,minmax(0,1fr));min-height:0}
+.played-icon-grid li{aspect-ratio:auto;min-height:0}
+.played-icon-main{box-shadow:0 0 0 2px var(--np-ink)}
+li.played-more{display:grid;place-items:center;background:var(--np-band);color:var(--np-sub);font-size:20px;margin:0}
+@media(max-width:900px){.played-layout{grid-template-columns:minmax(0,1fr)}.played-library{width:100%}.played-icon-grid{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:none}.played-icon-grid li{aspect-ratio:1}}
+@media(max-width:560px){.played-icon-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* ===== 게임 관련 활동: 두 카드의 사진 높이를 맞춤 ===== */
+.activity-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activity-cards article{display:flex;flex-direction:column}
+.activity-cards article>figure,.activity-event-photos{margin-top:auto}
+.activity-cards article>figure img{aspect-ratio:3/2}
+.activity-event-photos img{aspect-ratio:3/4}
+@media(max-width:767px){.activity-cards{grid-template-columns:minmax(0,1fr)}}
+.activity-cards article{padding-top:24px}
+.hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}
+.hero>div:not(.profile-card){text-align:center}
+.hero .kicker{margin:0}
+.profile-card{width:min(100%,880px)}
+@media(min-width:768px){.profile-card{grid-template-columns:200px minmax(0,1fr);gap:32px}}
+@media(min-width:901px){.played-library{contain:size;overflow:hidden}}
+.activity-cards article>figure img,.activity-event-photos img{aspect-ratio:auto;height:clamp(220px,26vw,320px);object-fit:cover}
