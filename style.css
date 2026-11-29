@@ -269,3 +269,50 @@ main{padding-top:0}
 .js.stage-done .cover-start{opacity:0;pointer-events:none}
 @media(max-width:767px){.cover{height:auto;min-height:100svh}.cover-inner{padding-top:140px}.cover-text{max-width:none}.cover-video{margin-top:auto}.cover-start{bottom:16px}}
 @media(prefers-reduced-motion:reduce){header#top,.cover-text,.cover-video,.cover-start,.remote{transition:none!important}.cover-start span{animation:none}}
+/* 제목 글꼴: 던전앤파이터 공식 배포 '연단된 칼날' (원본 파일을 공식 CDN에서 그대로 사용) */
+@font-face{font-family:"DNFForgedBlade";font-style:normal;font-weight:700;font-display:swap;src:local("DNFForgedBlade Bold"),local("DNFForgedBlade-Bold"),url("https://cdn.df.nexon.com/img/common/font/DNFForgedBlade-Bold.otf") format("opentype")}
+.cover h1,main section > h2{font-family:"DNFForgedBlade","Nanum Gothic","Malgun Gothic",sans-serif;font-weight:700;letter-spacing:0}
+
+/* 번호 붙은 절 제목: 누르면 그 절이 상단바 아래로 정렬 */
+main section > h2{grid-column:1/-1}
+.section-jump{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;cursor:pointer}
+.section-jump:hover{text-decoration:none}
+.section-jump:hover .section-number{background:var(--np-yellow);color:var(--np-ink)}
+.section-number{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;padding:0 .2em;border-radius:999px;background:var(--np-ink);color:white;font-size:.8em;line-height:1;transition:background .2s,color .2s}
+.hero{align-items:start}
+.docs p{white-space:pre-line}
+
+/* 플레이한 게임 · 게임 관련 활동 (넷마블 지원서에서 옮김, 네오플 색으로 맞춤) */
+.played-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:16px;align-items:start}
+.played-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.played-card{position:relative;width:100%;min-width:0;min-height:0;padding:0;overflow:hidden;border:0;border-radius:var(--np-radius);aspect-ratio:2/3;background:var(--np-ink);color:white;text-align:left;font:inherit;cursor:pointer}
+.played-card img{width:100%;height:100%;object-fit:cover}
+.played-card-pokemon{background:linear-gradient(155deg,#1e668e,#102d54 58%,#101922)}
+.played-card-pokemon img{position:absolute;inset:0 8% auto;width:84%;height:54%;object-fit:contain}
+.played-info{position:absolute;inset:auto 0 0;min-height:50%;display:grid;align-content:start;gap:5px;padding:12px;background:linear-gradient(165deg,#231F20f2,#151213f8);border-top:3px solid var(--np-yellow);font-size:15px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.played-info strong{font-size:18px;color:var(--np-yellow)}
+.played-card:focus-visible .played-info{opacity:1;transform:none}
+@media(hover:hover){.played-card:hover .played-info{opacity:1;transform:none}}
+@media(hover:none){.played-card .played-info{opacity:1;transform:none}}
+.played-library{padding:12px;border:1px solid var(--np-line);border-radius:var(--np-radius);background:white}
+.played-library h4{margin:0 0 10px;font-size:15px}
+.played-icon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;list-style:none;margin:0;padding:0}
+.played-icon-grid li{aspect-ratio:1;overflow:hidden;border-radius:9px;background:var(--np-ink)}
+.played-icon-grid img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.played-more{margin:4px 0 0;text-align:center;font-size:22px;line-height:1}
+.game-gallery-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.game-gallery img{cursor:default}
+.activity-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+.activity-cards h4{margin:0;font-size:18px}
+.activity-cards p{margin:8px 0 14px}
+.activity-cards figure{background:#F5F5F5;border-radius:var(--np-radius)}
+.activity-cards img{aspect-ratio:4/3;object-fit:cover}
+.activity-event-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.played-layout{grid-template-columns:minmax(0,1fr)}.played-library{width:min(100%,360px)}.played-icon-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:767px){.played-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.activity-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.played-cards{grid-template-columns:minmax(0,1fr)}.played-card{max-width:280px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.played-info,.section-number{transition:none}}
+.profile-card{align-items:start}
+.profile-tool-list .profile-tool-name{overflow-wrap:normal;word-break:normal;min-width:0}
+.profile-tool-list li:last-child{width:auto}
+.document-title.limbus img{width:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}

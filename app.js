@@ -33,6 +33,7 @@ function slidePreview(parent, title, source) {
   preview.className = "slide-preview";
   if (source) {
     const image = add(preview, "img", "");
+    image.loading = "lazy";
     image.src = source;
     image.alt = source.startsWith("slide-example") ? "임시 예시 이미지: Unity 편집기" : title;
   } else {
@@ -82,7 +83,7 @@ p.documents.forEach((doc, index) => {
   add(info, "p", doc.summary);
   const actions = add(info, "div", "");
   actions.className = "document-actions";
-  const web = doc.parts ? null : documentButton(actions, "웹에서 보기");
+  const web = documentButton(actions, "웹에서 보기");
   if (doc.parts) card.classList.add("has-parts");
   if (doc.pdf) {
     link(actions, "PDF로 보기", doc.pdf).className = "document-button";
@@ -98,6 +99,31 @@ p.documents.forEach((doc, index) => {
     clickableSlide(samples, slide);
   }
 
+  const viewer = add(card, "div", "");
+  viewer.className = "document-viewer";
+  viewer.id = "document-viewer-" + index;
+  viewer.hidden = true;
+  web.setAttribute("aria-controls", viewer.id);
+  web.setAttribute("aria-expanded", "false");
+  web.addEventListener("click", () => {
+    const scrollPosition = window.scrollY;
+    viewer.hidden = !viewer.hidden;
+    web.textContent = viewer.hidden ? "웹에서 보기" : "웹 보기 닫기";
+    web.setAttribute("aria-expanded", String(!viewer.hidden));
+    window.scrollTo(0, scrollPosition);
+  });
+  if (doc.slides.some(slide => slide.image === "slide-example.png")) {
+    add(viewer, "p", "임시 예시 이미지").className = "slide-example-note";
+  }
+  for (const slide of doc.viewerSlides ?? doc.slides.filter(slide => !slide.cover)) {
+    const entry = add(viewer, "div", "");
+    entry.className = "viewer-entry";
+    add(entry, "h4", slide.title);
+    const frame = add(entry, "div", "");
+    frame.className = "viewer-slide-frame";
+    clickableSlide(frame, slide);
+    if (slide.description) add(frame, "p", slide.description).className = "slide-description";
+  }
   if (doc.parts) {
     const marks = "①②③④⑤⑥";
     const nav = add(card, "nav", "");
@@ -118,32 +144,6 @@ p.documents.forEach((doc, index) => {
       grid.className = "doc-part-slides";
       for (const slide of part.slides) clickableSlide(grid, slide);
     });
-    return;
-  }
-  const viewer = add(card, "div", "");
-  viewer.className = "document-viewer";
-  viewer.id = "document-viewer-" + index;
-  viewer.hidden = true;
-  web.setAttribute("aria-controls", viewer.id);
-  web.setAttribute("aria-expanded", "false");
-  web.addEventListener("click", () => {
-    const scrollPosition = window.scrollY;
-    viewer.hidden = !viewer.hidden;
-    web.textContent = viewer.hidden ? "웹에서 보기" : "웹 보기 닫기";
-    web.setAttribute("aria-expanded", String(!viewer.hidden));
-    window.scrollTo(0, scrollPosition);
-  });
-  if (doc.slides.some(slide => slide.image === "slide-example.png")) {
-    add(viewer, "p", "임시 예시 이미지").className = "slide-example-note";
-  }
-  for (const slide of doc.slides.filter(slide => !slide.cover)) {
-    const entry = add(viewer, "div", "");
-    entry.className = "viewer-entry";
-    add(entry, "h4", slide.title);
-    const frame = add(entry, "div", "");
-    frame.className = "viewer-slide-frame";
-    clickableSlide(frame, slide);
-    if (slide.description) add(frame, "p", slide.description).className = "slide-description";
   }
 });
 for (const field of document.querySelectorAll("[data-contact]")) {
@@ -155,11 +155,41 @@ for (const field of document.querySelectorAll("[data-contact]")) {
   link(field, value, href);
 }
 
-if (p.playedGames.length) {
-  const container = byId("played-list");
-  container.replaceChildren();
-  const list = add(container, "ul", "");
-  for (const game of p.playedGames) add(list, "li", game);
+// played-game cards open a small gallery of play records
+const gameGallery = add(document.body, "dialog", "");
+gameGallery.className = "slide-dialog game-gallery";
+gameGallery.setAttribute("aria-label", "플레이 기록 사진");
+const galleryBar = add(gameGallery, "div", "");
+galleryBar.className = "game-gallery-bar";
+const previousPhoto = documentButton(galleryBar, "이전");
+const galleryCaption = add(galleryBar, "span", "");
+galleryCaption.setAttribute("aria-live", "polite");
+const nextPhoto = documentButton(galleryBar, "다음");
+const closeGallery = documentButton(galleryBar, "닫기");
+const galleryImage = add(gameGallery, "img", "");
+let galleryPhotos = [];
+let galleryIndex = 0;
+function changeGalleryPhoto(offset) {
+  galleryIndex = (galleryIndex + offset + galleryPhotos.length) % galleryPhotos.length;
+  const photo = galleryPhotos[galleryIndex];
+  galleryImage.src = photo.image;
+  galleryImage.alt = photo.title;
+  galleryCaption.textContent = (galleryIndex + 1) + " / " + galleryPhotos.length + " · " + photo.title;
+}
+previousPhoto.addEventListener("click", () => changeGalleryPhoto(-1));
+nextPhoto.addEventListener("click", () => changeGalleryPhoto(1));
+closeGallery.addEventListener("click", () => gameGallery.close());
+for (const card of document.querySelectorAll(".played-card")) {
+  const photos = (p.gameGalleries || {})[card.dataset.gameGallery] ?? [];
+  if (!photos.length) continue;
+  card.setAttribute("aria-haspopup", "dialog");
+  card.addEventListener("click", () => {
+    galleryPhotos = photos;
+    galleryIndex = 0;
+    previousPhoto.disabled = nextPhoto.disabled = photos.length === 1;
+    changeGalleryPhoto(0);
+    gameGallery.showModal();
+  });
 }
 const profile = p.profile;
 byId("education").textContent = profile.education || "준비 중";
@@ -180,6 +210,7 @@ for (const tool of profile.tools) {
   add(item, "span", tool.name).className = "profile-tool-name";
 }
 byId("profile-extra").textContent = profile.extra || "준비 중";
+if (byId("profile-genre")) byId("profile-genre").textContent = profile.favoriteGenre || "준비 중";
 if (profile.photo) {
   const photo = byId("profile-photo");
   photo.replaceChildren();
@@ -195,6 +226,22 @@ const sectionLinks = sections.map((section, index) => {
   add(anchor, "span", String(index + 1)).className = "contents-number";
   add(anchor, "span", label);
   anchor.setAttribute("aria-label", (index + 1) + " " + label);
+  // section title: numbered, and a click lines the section up under the top bar
+  const heading = section.querySelector("h2");
+  if (heading) {
+    const jump = document.createElement("a");
+    jump.href = "#" + section.id;
+    jump.className = "section-jump";
+    const number = document.createElement("span");
+    number.className = "section-number";
+    number.textContent = String(index + 1);
+    jump.append(number, ...heading.childNodes);
+    heading.append(jump);
+    jump.addEventListener("click", event => {
+      event.preventDefault();
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
   return anchor;
 });
 function currentSection() {
