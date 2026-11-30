@@ -391,3 +391,6 @@ li.played-more{display:grid;place-items:center;background:var(--np-band);color:v
 .played-card-main{box-shadow:0 0 0 3px var(--np-yellow)}
 @media(max-width:767px){.played-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.played-cards{grid-template-columns:minmax(0,1fr)}}
+/* 프로필 소개 문구 — 네오플식 가운데 큰 문구, 핵심 단어는 노란 형광 밑줄 */
+.hero p#intro{max-width:none;margin:22px 0 14px;font-family:DNFForgedBlade,Pretendard,sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.35;letter-spacing:-.01em;color:var(--np-ink);white-space:pre-line}
+.hero p#intro mark{background:linear-gradient(transparent 58%,var(--np-yellow) 58%,var(--np-yellow) 90%,transparent 90%);color:inherit;padding:0 .06em}

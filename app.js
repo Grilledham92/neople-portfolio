@@ -13,7 +13,7 @@ timers.push(setTimeout(()=>root.classList.add("stage-text"),150),setTimeout(()=>
 const start=document.querySelector(".cover-start");if(start)start.addEventListener("click",()=>{done();document.getElementById("profile").scrollIntoView({behavior:"smooth"})})})();
 const byId=id=>document.getElementById(id);
 byId("header-name").textContent=p.name;
-byId("intro").textContent=p.intro;
+byId("intro").textContent=p.intro;byId("intro").innerHTML=byId("intro").innerHTML.replace(/구조|수치/g,"<mark>$&</mark>");
 document.querySelectorAll(".poster").forEach(img=>img.src=p.poster);
 function add(parent,tag,txt){const el=document.createElement(tag);el.textContent=txt;parent.append(el);return el}
 function link(parent,title,url){const a=add(parent,"a",title);a.href=url;return a}
