@@ -394,3 +394,6 @@ li.played-more{display:grid;place-items:center;background:var(--np-band);color:v
 /* 프로필 소개 문구 — 네오플식 가운데 큰 문구, 핵심 단어는 노란 형광 밑줄 */
 .hero p#intro{max-width:none;margin:22px 0 14px;font-family:DNFForgedBlade,Pretendard,sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.35;letter-spacing:-.01em;color:var(--np-ink);white-space:pre-line}
 .hero p#intro mark{background:linear-gradient(transparent 58%,var(--np-yellow) 58%,var(--np-yellow) 90%,transparent 90%);color:inherit;padding:0 .06em}
+/* 프로필 위 지원 분야 줄: 검은 알약 대신 글자만 */
+.hero .kicker{display:block;padding:0;border-radius:0;background:none;color:var(--np-sub);font-size:15px;font-weight:700}
+@media(max-width:767px){.hero .kicker{font-size:13px}}
