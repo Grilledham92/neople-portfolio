@@ -67,6 +67,11 @@ const portfolio = {
   ],
   // 플레이한 게임 카드를 누르면 열리는 기록 사진
   gameGalleries: {
+    dnf: [
+      { image: "game-dnf-proof-1.jpg", title: "2019.03.10 프레이-이시스 첫 처치" },
+      { image: "game-dnf-proof-2.jpg", title: "2019.04.13 흑천의 주인 - 도 획득과 8재련" },
+      { image: "game-dnf-proof-3.jpg", title: "2019.08.17 마지막 권능 장비 흑조 획득" }
+    ],
     limbus: [
       { image: "game-limbus-proof-1.jpg", title: "이름과 거미의 거울" },
       { image: "game-limbus-proof-2.jpg", title: "영생의 거울" },
