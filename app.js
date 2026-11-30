@@ -7,6 +7,7 @@ b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play();
 (function(){const root=document.documentElement,timers=[];
 const done=()=>{if(root.classList.contains("stage-done"))return;timers.forEach(clearTimeout);root.classList.add("stage-text","stage-video","stage-cue","stage-done");removeEventListener("scroll",onScroll)};
 const onScroll=()=>{if(scrollY>8)done()};
+if(!location.hash){if("scrollRestoration" in history)history.scrollRestoration="manual";scrollTo(0,0)}
 if(matchMedia("(prefers-reduced-motion: reduce)").matches||scrollY>8||location.hash){done();return}
 addEventListener("scroll",onScroll,{passive:true});
 timers.push(setTimeout(()=>root.classList.add("stage-text"),150),setTimeout(()=>root.classList.add("stage-video"),1500),setTimeout(()=>root.classList.add("stage-cue"),2900));
@@ -223,6 +224,7 @@ const sections = [...document.querySelectorAll("main > section")];
 const sectionLinks = sections.map((section, index) => {
   const label = section.getAttribute("aria-label") || section.querySelector("h2").textContent;
   const anchor = link(byId("contents"), "", "#" + section.id);
+  anchor.addEventListener("click", event => { event.preventDefault(); section.scrollIntoView({ behavior: "smooth", block: "start" }); });
   add(anchor, "span", String(index + 1)).className = "contents-number";
   add(anchor, "span", label);
   anchor.setAttribute("aria-label", (index + 1) + " " + label);
